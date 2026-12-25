@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Good-Badminton · AI 羽毛球分析（TrackNet + 3D 球速）</title>
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/trajectory.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+<a class="notice" href="#upload">用比赛视频和一张球场截图，生成 3D 球速视频　→</a>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 36 36" aria-hidden="true">
+        <path d="M4 24a6 6 0 0 0 8 8l2-2-8-8zM7 20 15 2l6 1-10 19zm6 4L24 4l6 2-14 20zm5 4L33 10l2 8-15 12z"/>
+      </svg>
+      Good-Badminton
+    </div>
+    <nav aria-label="分析流程">
+      <a href="#upload">上传素材</a>
+      <a href="#calibrate">球场校准</a>
+      <a href="#analyze">运行分析</a>
+    </nav>
+    <div class="cloud">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a5 5 0 0 1-1-10 7 7 0 0 1 13 1 4.6 4.6 0 0 1-1 9z"/></svg>
+      Modal 云端计算
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>羽毛球轨迹与<span> 3D 球速分析</span></h1>
+    <p class="sub">逐帧追踪羽毛球，重建飞行轨迹，在比赛视频上标注每一拍的球速。</p>
+    <div class="actions">
+      <a href="#upload">开始使用 <span aria-hidden="true">↗</span></a>
+      <a href="pick_corners.html" target="_blank" rel="noopener">独立取点工具</a>
+    </div>
+    <canvas id="trajectory" width="1000" height="310" aria-hidden="true"></canvas>
+  </section>
+  <section class="card" id="upload">
+    <h2><span>01</span>上传素材</h2>
+    <div class="content">
+      <div class="files">
+        <label class="drop">
+          <input id="videoFile" type="file" accept="video/*" aria-label="上传比赛视频">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4z"/></svg>
+          <strong>比赛视频</strong>
+          <span id="videoInfo" class="fileinfo" role="status">点击选择或拖入视频</span>
+        </label>
+        <label class="drop">
+          <input id="templateFile" type="file" accept="image/*" aria-label="上传球场模板图">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m4 19 5-5 3 3 5-6 4 5"/></svg>
+          <strong>球场模板图</strong>
+          <span id="templateInfo" class="fileinfo" role="status">点击选择或拖入图片</span>
+        </label>
+      </div>
+      <p class="note">建议从比赛视频中截取一帧，保持原始分辨率，确保球场四边清晰可见。</p>
+    </div>
+  </section>
+  <section class="card" id="calibrate">
+    <h2><span>02</span>球场校准</h2>
+    <div class="content">
+      <p id="cornerInfo" class="hint" role="status">上传模板图后将自动识别四个角点。更换模板图会重置坐标。</p>
+      <div id="toolWrap">
+        <iframe id="pickFrame" title="球场四角点工具"></iframe>
+      </div>
+      <label class="coords" for="cornersText">角点坐标</label>
+      <input id="cornersText" type="text" spellcheck="false" aria-describedby="coordHelp"
+             placeholder="x1,y1;x2,y2;x3,y3;x4,y4">
+      <p id="coordHelp" class="hint">按左上 → 右上 → 右下 → 左下顺序填写或粘贴，支持画面外坐标。</p>
+    </div>
+  </section>
+  <section class="card" id="analyze">
+    <h2><span>03</span>运行分析</h2>
+    <div class="content">
+      <ol class="steps">
+        <li>TrackNetV3 逐帧检测羽毛球</li>
+        <li>识别球员姿态，统计运动数据</li>
+        <li>结合重力与空气阻力拟合 3D 轨迹</li>
+        <li>在视频顶部标注 3D 球速</li>
+      </ol>
+      <button id="runBtn" type="button" disabled aria-describedby="runHint">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8z" fill="currentColor"/></svg>
+        开始分析
+      </button>
+      <div id="runHint" class="hint"></div>
+      <div id="statusBox" role="status"><span class="spinner"></span><span id="statusText">准备中…</span></div>
+      <div id="errorBox" role="alert"></div>
+      <p class="note">T4 参考耗时：24 秒片段约 2–4 分钟，5.5 分钟全片约 15–20 分钟。多人同时使用时需排队。</p>
+    </div>
+  </section>
+
+  <section class="card" id="resultBox">
+    <h2><span>04</span>分析结果</h2>
+    <div class="content">
+      <div id="resultMeta"></div>
+      <video id="resultVideo" controls playsinline preload="metadata"></video>
+      <div class="links" id="links"></div>
+      <p class="note">视频顶部的黄色数字表示高、中置信度球速。灰色数字置信度低，双横线表示该段无拟合轨迹。单目估算仅供相对比较。</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

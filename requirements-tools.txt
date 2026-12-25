@@ -1,0 +1,9 @@
+# 本地工具（scripts/ 下脚本）依赖；Modal 容器里的依赖已固化在 modal_app.py 的镜像定义里。
+# Python 3.9+
+modal>=1.6
+numpy>=1.21.6,<2.0
+opencv-python-headless>=4.10
+pillow>=9.2
+imageio-ffmpeg>=0.4
+scipy>=1.11            # scripts/fit_ball_trajectory.py（物理弹道拟合）
+matplotlib>=3.7        # scripts/fit_ball_trajectory.py 诊断图（--no-plot 可不用）

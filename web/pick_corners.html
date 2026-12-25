@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>球场四角点坐标工具 · Good-Badminton</title>
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/corners.js"></script>
+</head>
+<body class="picker">
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 36 36" aria-hidden="true">
+        <path d="M4 24a6 6 0 0 0 8 8l2-2-8-8zM7 20 15 2l6 1-10 19zm6 4L24 4l6 2-14 20zm5 4L33 10l2 8-15 12z"/>
+      </svg>
+      Good-Badminton
+    </div>
+    <div class="cloud">本地取点工具</div>
+  </div>
+</header>
+<main class="wrap">
+  <h1><span>球场</span> 角点校准</h1>
+  <p class="sub">选择一张球场截图，按提示标记边线或四角。图片仅在本机处理，坐标可直接用于 --corners 参数。</p>
+  <section class="card">
+  <div class="bar">
+    <input id="file" aria-label="选择球场截图" type="file" accept="image/png,image/jpeg,image/webp,image/bmp">
+    <label>
+      <select id="mode" aria-label="画面情况">
+        <option value="-1">四角可见 · 直接取点</option>
+        <option value="-2">缺多个角 · 四线外推</option>
+        <option value="0">只缺“左上”角（三条边外推）</option>
+        <option value="1">只缺“右上”角（三条边外推）</option>
+        <option value="2">只缺“右下”角（三条边外推）</option>
+        <option value="3">只缺“左下”角（三条边外推）</option>
+      </select>
+    </label>
+    <button id="undo" disabled>撤销上一步</button>
+    <button id="reset" disabled>清空重来</button>
+    <span class="hint" id="hint" role="status">先选择图片，然后按提示依次点击。</span>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="empty" id="empty"><svg viewBox="0 0 106 58" aria-hidden="true">
+        <rect x="4" y="4" width="98" height="50"/>
+        <path d="M4 9h98M4 49h98M11 4v50M95 4v50M39 4v50M67 4v50M53 2v54M4 29h35M67 29h35"/>
+        <circle cx="4" cy="4" r="3"/><circle cx="102" cy="4" r="3"/>
+        <circle cx="4" cy="54" r="3"/><circle cx="102" cy="54" r="3"/>
+      </svg>选择球场截图后，在这里标记角点</div>
+    <canvas id="canvas" style="display:none"></canvas>
+  </div>
+
+  <div class="out">
+    <label for="out">角点坐标</label>
+    <div class="row">
+      <input id="out" type="text" readonly placeholder="完成后这里出现结果">
+      <button id="copy" class="primary" disabled>复制</button>
+      <button id="applyParent" class="primary" type="button" style="display:none" disabled>应用到网页</button>
+    </div>
+    <ul class="points" id="points"></ul>
+    <div class="meta" id="meta"></div>
+  </div>
+  </section>
+</main>
+</body>
+</html>

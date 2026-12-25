@@ -1,0 +1,162 @@
+:root {
+  color-scheme: dark;
+  --bg:#060906; --panel:#0e120e; --line:#262b26; --muted:#a6ada5;
+  --ink:#e7ebe5; --accent:#7eee64; --tint:#172e17; --mono:Consolas,monospace;
+}
+* { box-sizing:border-box }
+body {
+  margin:0; min-height:100dvh; color:var(--ink);
+  background:var(--bg);
+  font:14px/1.65 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.wrap { width:min(1140px,92%); margin:auto }
+header { background:#060906; border-bottom:1px solid var(--line) }
+header .wrap,.brand,.cloud,h2,.links,#resultMeta,button { display:flex; align-items:center }
+header .wrap { height:68px; justify-content:space-between }
+.brand { gap:10px; font:700 20px "Segoe UI",sans-serif; letter-spacing:-.6px }
+.brand svg { width:34px; fill:var(--accent) }
+.cloud { color:var(--muted); gap:8px; font-size:13px }
+.icon { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round }
+main { padding:34px 0 64px }
+h1,h2,p,ol { margin:0 }
+h1 { font-size:clamp(26px,3vw,34px); line-height:1.35; letter-spacing:-.03em }
+h1 span,.cloud svg { color:var(--accent) }
+.sub { margin:8px 0 26px; color:var(--muted); font-size:15px }
+a { color:inherit; text-decoration:none }
+.notice { display:block; padding:7px 10px; text-align:center; background:var(--accent); color:var(--bg); font-size:13px }
+header .wrap { width:min(1440px,90%); position:relative }
+nav { display:flex; gap:36px; position:absolute; left:50%; transform:translateX(-50%); color:var(--muted) }
+nav a:hover { color:var(--ink) }
+.hero { text-align:center; padding:clamp(18px,3vw,56px) 0 28px }
+.hero h1 { font:600 clamp(32px,4.3vw,64px)/1.22 "Segoe UI","Microsoft YaHei",sans-serif; letter-spacing:-.045em }
+.hero .sub { margin:18px auto 24px; font-size:17px; text-wrap:balance }
+.actions { display:flex; gap:14px; justify-content:center }
+.actions a { padding:9px 20px; border-radius:30px; background:#131713; border:1px solid var(--line); font-weight:500 }
+.actions a:first-child { background:var(--ink); color:var(--bg); border-color:transparent }
+.actions a:hover { color:var(--bg); background:var(--accent) }
+#trajectory { width:100%; margin:20px auto 0; max-width:1000px }
+.card { border-top:1px solid var(--line); padding:40px 0 }
+:where(main) > .card[id] { display:grid; grid-template-columns:26% minmax(0,1fr); align-items:start }
+.content,.files>* { min-width:0 }
+h2 { gap:16px; font-size:24px; font-weight:500; letter-spacing:-.03em }
+h2 span { color:var(--accent); font:15px var(--mono) }
+.hint,.note,.fileinfo { color:var(--muted); font-size:13px; overflow-wrap:anywhere }
+.note { margin-top:14px }
+.files { display:grid; grid-template-columns:repeat(2,1fr); gap:14px }
+.drop {
+  position:relative; display:grid; justify-items:center; align-content:center; gap:6px;
+  min-height:164px; padding:16px 10px; text-align:center; cursor:pointer;
+  background:#0e120e; border:1px dashed #424942; border-radius:12px;
+  transition:background .2s,border-color .2s;
+}
+.drop:hover,.drop:focus-within,.drop.ready { border-color:var(--accent); background:#112111 }
+.drop input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer }
+.drop .icon { width:46px; height:46px; padding:11px; margin-bottom:4px; border-radius:13px; background:var(--tint); color:var(--accent) }
+.drop strong { font-size:16px }
+.fileinfo { max-width:100%; min-width:0 }
+.ready .fileinfo { color:var(--accent) }
+#toolWrap,#statusBox,#errorBox,#resultBox { display:none }
+#pickFrame { display:block; margin-top:14px; width:100%; height:540px; border:0; border-radius:10px; background:var(--bg) }
+.coords { display:block; margin:18px 0 7px; font-weight:600 }
+#cornersText { width:100%; padding:13px; margin-bottom:8px; color:var(--ink); background:var(--bg); border:1px solid #353d35; border-radius:9px; font:14px var(--mono) }
+#cornersText::placeholder { color:#90978e }
+:focus-visible,.drop:focus-within { outline:2px solid var(--accent); outline-offset:3px }
+.steps { list-style:none; padding:0; margin:0 0 22px; display:grid; grid-template-columns:1fr 1fr; gap:8px; color:#c6cec5 }
+.steps li { display:flex; align-items:center; gap:12px; padding:5px 0 }
+.steps li::before { content:""; width:6px; height:6px; margin-left:5px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px var(--tint) }
+button,.links a { background:var(--accent); color:#081008; border:0; border-radius:30px; cursor:pointer; transition:filter .2s,transform .2s }
+button { width:100%; justify-content:center; padding:13px; gap:9px; font:600 16px/1.5 "Segoe UI","Microsoft YaHei",sans-serif }
+button:disabled { background:#253025; color:#9ba99a; cursor:not-allowed }
+button:enabled:hover,.links a:hover { filter:brightness(1.12); transform:translateY(-1px) }
+#runHint { text-align:center }
+#runHint:not(:empty) { margin-top:9px }
+#statusBox,#errorBox { margin-top:14px; padding:10px 14px; border-radius:9px; background:var(--tint); color:var(--accent); overflow-wrap:anywhere }
+#statusBox.on { display:block }
+.spinner { display:inline-block; width:14px; height:14px; border:2px solid #3c6034; border-top-color:currentColor; border-radius:50%; vertical-align:-2px; margin-right:8px; animation:spin 1s linear infinite }
+#statusBox.done .spinner { display:none }
+@keyframes spin { to { transform:rotate(360deg) } }
+#errorBox { background:#39212b; color:#ffabb0; white-space:pre-wrap }
+#resultBox { scroll-margin-top:18px }
+#resultVideo { width:100%; max-height:70vh; background:var(--bg); border-radius:10px; margin:12px 0 }
+.pill { padding:3px 9px; border-radius:6px; font-size:12px; background:var(--tint); color:var(--accent) }
+.links,#resultMeta { flex-wrap:wrap; gap:8px }
+.links a { text-decoration:none; font-size:13px; padding:9px 12px; font-weight:600 }
+.links a.alt { background:#191e19; color:var(--ink) }
+@media(max-width:880px) {
+  nav { display:none }
+  :where(main) > .card[id] { grid-template-columns:minmax(0,1fr); gap:18px; padding:26px 0 }
+  .steps { grid-template-columns:1fr }
+  h2 { font-size:21px }
+}
+@media(max-width:620px) {
+  .hero h1 { font-size:36px }
+  .hero h1 span { display:block }
+  .hero .sub { font-size:15px }
+  .hero { padding-bottom:14px }
+  .notice { font-size:12px }
+  .actions a { padding:8px 14px }
+  header .wrap { height:58px }
+}
+@media(max-width:520px) {
+  .brand { font-size:16px; gap:5px }
+  .brand svg { width:27px }
+  .cloud { font-size:12px; gap:5px }
+  .files { grid-template-columns:1fr; gap:10px }
+  .drop { grid-template-columns:auto 1fr; justify-items:start; text-align:left; gap:2px 12px; min-height:90px; padding:14px }
+  .drop .icon { grid-row:span 2; align-self:center; margin:0 }
+  .drop strong { font-size:15px }
+  .sub { font-size:14px; margin-bottom:18px }
+}
+@media(prefers-reduced-motion:reduce) {
+  * { animation:none!important; transition:none!important }
+}
+
+/* 球场校准工具，独立页面和内嵌模式共用 */
+.picker .bar,.picker .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap }
+.picker .bar label { flex:1 1 270px; min-width:0 }
+.picker button,.picker select,.picker input,.picker input::file-selector-button {
+  font:inherit; border:1px solid #353d35; border-radius:9px; color:var(--ink);
+  background:var(--bg); padding:9px 12px; max-width:100%; min-width:0;
+}
+.picker select { width:100%; cursor:pointer }
+.picker button,.picker input::file-selector-button {
+  background:#191e19; width:auto; font-weight:600; cursor:pointer; white-space:nowrap;
+}
+.picker input::file-selector-button { margin-right:10px }
+.picker #file { width:250px; padding:0; background:transparent; border:none; color:var(--muted) }
+.picker button.primary:enabled { background:var(--accent); color:var(--bg); border-color:transparent }
+.picker button:disabled { cursor:not-allowed; opacity:.5 }
+#hint { flex-basis:100%; padding:10px 14px; background:var(--tint); color:var(--accent); border-radius:9px; font-size:14px }
+#hint.bad { background:#39212b; color:#ffabb0 }
+.stage {
+  display:grid; place-items:center; grid-template-columns:minmax(0,1fr); min-height:170px;
+  margin:16px 0; border:1px solid var(--line); border-radius:12px; overflow:hidden;
+  background:radial-gradient(#273027 1px,transparent 1px) 0 0/18px 18px,var(--bg);
+}
+.empty { text-align:center; padding:36px 14px; color:var(--muted) }
+.empty svg { display:block; width:98px; margin:0 auto 16px; stroke:var(--accent); fill:var(--tint); stroke-width:1.5 }
+canvas { display:block; max-width:100%; height:auto }
+.picker canvas { cursor:crosshair }
+.out label { display:block; font-weight:600; margin-bottom:8px }
+.picker #out { flex:1 1 280px; font:14px/1.65 var(--mono) }
+.points { list-style:none; display:flex; flex-wrap:wrap; padding:0; gap:6px 18px; margin:12px 0 4px }
+.points b { color:var(--accent) }
+.extrap { color:#ffcd78 }
+.embed { min-height:0; background:var(--bg) }
+.embed header,.embed h1,.embed .sub { display:none }
+.embed .wrap { width:100%; padding:0 }
+.embed .card { padding:0; box-shadow:none; border:0 }
+.embed .out label,.embed #out { display:none }
+.embed #applyParent { flex:1 }
+.embed #copy { background:#191e19; color:var(--ink); border-color:var(--line) }
+.meta { color:var(--muted); font-size:13px }
+
+.embed .stage { margin:10px 0 }
+.embed .row input { flex-basis:100% }
+@media(max-width:540px) {
+  .picker .bar label { flex-basis:100% }
+  .picker .card { padding:12px }
+  .embed .card { padding:0 }
+  .picker button { flex-grow:1; font-size:13px }
+}

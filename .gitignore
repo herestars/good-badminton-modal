@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+.venv*/
+badminton_out/
+*.dl_*/
+_speed_tmp_*.mp4
+.DS_Store
